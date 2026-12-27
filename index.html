@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Polish Steroid</title><meta name="description" content="Interfaces that look designed, not defaulted — 12 free local tools for builders shipping web interfaces with AI help. No account, no upload.">
+<style>:root{--a:#db2777;--b:#f59e0b}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#111827;color:#e5e7eb}
+header{background:linear-gradient(120deg,var(--a),var(--b));padding:30px 20px;color:#fff}h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px)}header p{margin:0;opacity:.96;max-width:760px;line-height:1.45}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;gap:16px}.card{background:#1f2937;border:1px solid #374151;border-radius:16px;padding:18px}
+input,button{font:inherit;border-radius:10px;border:1px solid #4b5563;padding:10px 12px;background:#111827;color:#e5e7eb}
+button{background:var(--a);border:0;color:#fff;cursor:pointer;font-weight:600}button.ghost{background:#374151}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}label{display:grid;gap:5px;font-size:14px;color:#d1d5db}
+#result{font-size:clamp(30px,6vw,48px);font-weight:800;color:#fff}#unit{color:#9ca3af;font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{background:#374151}.tools button.on{background:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}small{color:#9ca3af;line-height:1.5}:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+ul{list-style:none;padding:0;display:grid;gap:8px}li{display:flex;gap:8px;align-items:center;background:#111827;border:1px solid #374151;border-radius:10px;padding:8px 12px}
+li span{flex:1}li small{display:block}</style></head><body>
+<header><h1>🎨 UI Polish Steroid</h1><p>Interfaces that look designed, not defaulted — 12 free local calculators plus a Screen board board for builders shipping web interfaces with AI help. No account, no upload, works offline.</p></header>
+<main>
+<section class="card"><div class="row"><input id="q" type="search" placeholder="Search tools…" aria-label="Search tools" style="flex:1;min-width:180px">
+<button id="fav" class="ghost" type="button">☆ Favourite</button></div><div class="tools" id="tools" style="margin-top:12px"></div></section>
+<section class="card"><h2 id="tname"></h2><div class="grid" id="fields"></div>
+<p><span id="result">–</span> <span id="unit"></span></p>
+<div class="row"><button id="copy" type="button">Copy summary</button><button id="exp" class="ghost" type="button">Export JSON</button>
+<label class="ghost" style="padding:10px 12px;border-radius:10px;background:#374151;cursor:pointer">Import JSON<input id="imp" type="file" accept="application/json" hidden></label></div>
+<p><small>Contrast and spacing maths help; always check with real users and devices. Inputs stay in this browser.</small></p></section>
+<section class="card"><h2>Screen board <small id="bcount"></small></h2>
+<div class="row"><input id="bname" placeholder="Name / item" style="flex:2;min-width:160px">
+<input id="bwhen" placeholder="When / note" style="flex:2;min-width:160px">
+<button id="badd" type="button">Add</button></div>
+<ul id="blist"></ul>
+<p><small>Saved only on this device (localStorage). Export JSON above includes this board — keep a backup.</small></p></section>
+</main>
+<script>
+const TOOLS=[{"name": "Contrast ratio guide", "unit": "ratio", "fields": [{"label": "Text luminance", "default": 0.05}, {"label": "Background luminance", "default": 0.85}], "expr": "(b+0.05)/(a+0.05)"}, {"name": "Spacing scale step", "unit": "px", "fields": [{"label": "Base px", "default": 8.0}, {"label": "Step multiplier", "default": 3.0}], "expr": "a*b"}, {"name": "Type scale heading", "unit": "px", "fields": [{"label": "Body px", "default": 16.0}, {"label": "Scale ratio", "default": 1.333}], "expr": "a*b*b*b"}, {"name": "Touch target area", "unit": "px\u00b2", "fields": [{"label": "Width px", "default": 48.0}, {"label": "Height px", "default": 48.0}], "expr": "a*b"}, {"name": "Grid columns fit", "unit": "columns", "fields": [{"label": "Container px", "default": 1120.0}, {"label": "Column px", "default": 260.0}], "expr": "a/b"}, {"name": "Card padding", "unit": "px", "fields": [{"label": "Base px", "default": 8.0}, {"label": "Padding steps", "default": 3.0}], "expr": "a*b"}, {"name": "Hero height share", "unit": "%", "fields": [{"label": "Hero px", "default": 560.0}, {"label": "Viewport px", "default": 900.0}], "expr": "a/b*100"}, {"name": "Icon size ratio", "unit": "ratio", "fields": [{"label": "Icon px", "default": 24.0}, {"label": "Text px", "default": 16.0}], "expr": "a/b"}, {"name": "Colour shades needed", "unit": "shades", "fields": [{"label": "Hues", "default": 3.0}, {"label": "Shades each", "default": 9.0}], "expr": "a*b"}, {"name": "Mobile font floor", "unit": "px", "fields": [{"label": "Desktop px", "default": 18.0}, {"label": "Scale percent", "default": 89.0}], "expr": "a*b/100"}, {"name": "Whitespace share", "unit": "%", "fields": [{"label": "Empty px", "default": 420.0}, {"label": "Total px", "default": 1200.0}], "expr": "a/b*100"}, {"name": "Polish checklist score", "unit": "%", "fields": [{"label": "Checks done", "default": 23.0}, {"label": "Checks total", "default": 28.0}], "expr": "a/b*100"}];
+const $=id=>document.getElementById(id);let cur=0;
+let favs=JSON.parse(localStorage.getItem("ui-polish-steroid_favs")||"[]");
+let board=JSON.parse(localStorage.getItem("ui-polish-steroid_board")||"[]");
+function calc(t,v){const[a,b,c,d]=v;const log=Math.log,sqrt=Math.sqrt,pi=Math.PI;return eval(t.expr);}
+function renderTools(){const q=$("q").value.toLowerCase();$("tools").innerHTML="";TOOLS.forEach((t,i)=>{if(q&&!t.name.toLowerCase().includes(q))return;
+const btn=document.createElement("button");btn.type="button";btn.textContent=(favs.includes(i)?"★ ":"")+t.name;btn.className=i===cur?"on":"";
+btn.onclick=()=>{cur=i;render();};$("tools").appendChild(btn);});}
+function values(){return [...document.querySelectorAll("#fields input")].map(x=>parseFloat(x.value)||0);}
+function update(){const t=TOOLS[cur];let r;try{r=calc(t,values());}catch(e){r=NaN;}
+$("result").textContent=isFinite(r)?(Math.round(r*100)/100).toLocaleString("en-US"):"–";$("unit").textContent=t.unit;
+$("fav").textContent=favs.includes(cur)?"★ Favourited":"☆ Favourite";}
+function render(){const t=TOOLS[cur];$("tname").textContent=t.name;$("fields").innerHTML="";
+t.fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;const inp=document.createElement("input");
+inp.type="number";inp.step="any";inp.value=f.default;inp.oninput=update;l.appendChild(inp);$("fields").appendChild(l);});
+renderTools();update();}
+function renderBoard(){$("blist").innerHTML="";$("bcount").textContent="("+board.length+")";
+board.forEach((it,i)=>{const li=document.createElement("li");const s=document.createElement("span");
+s.textContent=it.name;const sm=document.createElement("small");sm.textContent=it.when||"";s.appendChild(sm);
+const del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="✕";del.setAttribute("aria-label","Delete "+it.name);
+del.onclick=()=>{board.splice(i,1);saveBoard();};li.append(s,del);$("blist").appendChild(li);});}
+function saveBoard(){localStorage.setItem("ui-polish-steroid_board",JSON.stringify(board));renderBoard();}
+$("badd").onclick=()=>{const n=$("bname").value.trim();if(!n)return;board.push({name:n,when:$("bwhen").value.trim()});
+$("bname").value="";$("bwhen").value="";saveBoard();};
+$("q").oninput=renderTools;
+$("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];localStorage.setItem("ui-polish-steroid_favs",JSON.stringify(favs));renderTools();update();};
+$("copy").onclick=()=>{const t=TOOLS[cur];const txt=t.name+": "+$("result").textContent+" "+t.unit+" ("+t.fields.map((f,i)=>f.label+"="+values()[i]).join(", ")+")";
+navigator.clipboard&&navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy summary",1500);};
+$("exp").onclick=()=>{const blob=new Blob([JSON.stringify({tool:TOOLS[cur].name,values:values(),favs,board},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ui-polish-steroid.json";a.click();};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{try{const j=JSON.parse(s);
+if(Array.isArray(j.board)){board=j.board;saveBoard();}
+const i=TOOLS.findIndex(t=>t.name===j.tool);if(i>=0){cur=i;render();[...document.querySelectorAll("#fields input")].forEach((x,k)=>x.value=j.values[k]??x.value);update();}}catch(_){}});};
+render();renderBoard();
+</script></body></html>

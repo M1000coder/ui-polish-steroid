@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Contrast ratio guide",
+  "unit": "ratio",
+  "fields": [
+   {
+    "label": "Text luminance",
+    "default": 0.05
+   },
+   {
+    "label": "Background luminance",
+    "default": 0.85
+   }
+  ],
+  "expr": "(b+0.05)/(a+0.05)"
+ },
+ {
+  "name": "Spacing scale step",
+  "unit": "px",
+  "fields": [
+   {
+    "label": "Base px",
+    "default": 8.0
+   },
+   {
+    "label": "Step multiplier",
+    "default": 3.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Type scale heading",
+  "unit": "px",
+  "fields": [
+   {
+    "label": "Body px",
+    "default": 16.0
+   },
+   {
+    "label": "Scale ratio",
+    "default": 1.333
+   }
+  ],
+  "expr": "a*b*b*b"
+ },
+ {
+  "name": "Touch target area",
+  "unit": "px\u00b2",
+  "fields": [
+   {
+    "label": "Width px",
+    "default": 48.0
+   },
+   {
+    "label": "Height px",
+    "default": 48.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Grid columns fit",
+  "unit": "columns",
+  "fields": [
+   {
+    "label": "Container px",
+    "default": 1120.0
+   },
+   {
+    "label": "Column px",
+    "default": 260.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Card padding",
+  "unit": "px",
+  "fields": [
+   {
+    "label": "Base px",
+    "default": 8.0
+   },
+   {
+    "label": "Padding steps",
+    "default": 3.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Hero height share",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Hero px",
+    "default": 560.0
+   },
+   {
+    "label": "Viewport px",
+    "default": 900.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Icon size ratio",
+  "unit": "ratio",
+  "fields": [
+   {
+    "label": "Icon px",
+    "default": 24.0
+   },
+   {
+    "label": "Text px",
+    "default": 16.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Colour shades needed",
+  "unit": "shades",
+  "fields": [
+   {
+    "label": "Hues",
+    "default": 3.0
+   },
+   {
+    "label": "Shades each",
+    "default": 9.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Mobile font floor",
+  "unit": "px",
+  "fields": [
+   {
+    "label": "Desktop px",
+    "default": 18.0
+   },
+   {
+    "label": "Scale percent",
+    "default": 89.0
+   }
+  ],
+  "expr": "a*b/100"
+ },
+ {
+  "name": "Whitespace share",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Empty px",
+    "default": 420.0
+   },
+   {
+    "label": "Total px",
+    "default": 1200.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Polish checklist score",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Checks done",
+    "default": 23.0
+   },
+   {
+    "label": "Checks total",
+    "default": 28.0
+   }
+  ],
+  "expr": "a/b*100"
+ }
+]
